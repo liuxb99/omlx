@@ -1,0 +1,189 @@
+{
+  "metrics": {
+    "L1-5000": {
+      "arm": "prompt-r14-L1-5000",
+      "requested_han": 5000,
+      "requested_chapters": 10,
+      "request_sha256": "6856167a70744b7436793fdb726d9ec6a9a9d89978c8a91ad2254d88c362f7fd",
+      "response_sha256": "99cb98d55233ac60e08b390117409a283ea5b6b516b16298ddaaea546980444d",
+      "start_utc": "2026-12-27T04:30:19.548189+00:00",
+      "wall_s": 161.71576904086396,
+      "first_content_s": 18.696867041289806,
+      "done": true,
+      "finish_reason": "stop",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 816,
+        "completion_tokens": 7663,
+        "total_tokens": 8479,
+        "input_tokens": 816,
+        "output_tokens": 7663,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1778
+        },
+        "time_to_first_token": 0.58,
+        "time_to_first_visible_token": 0.67,
+        "total_time": 161.71,
+        "prompt_eval_duration": 0.58,
+        "generation_duration": 161.13,
+        "prompt_tokens_per_second": 1397.38,
+        "generation_tokens_per_second": 47.56
+      },
+      "metrics": {
+        "han_chars": 6678,
+        "nonspace_chars": 7412,
+        "distinct_han": 529,
+        "han_type_token_ratio": 0.07921533393231507,
+        "mattr_500han": 0.42432000000000003,
+        "distinct_bigram_ratio": 0.46308222255503967,
+        "repeated_full_line_excess_ratio": 0,
+        "line_count_for_metric": 50,
+        "repeated_clause_excess_ratio": 0.06043956043956044,
+        "clause_count": 546,
+        "repeated_8gram_excess_ratio": 0.050966871533503225,
+        "chapter_count_detected": 10,
+        "chapter_han_counts": [
+          717,
+          639,
+          699,
+          693,
+          619,
+          625,
+          569,
+          627,
+          1041,
+          318
+        ],
+        "cross_chapter_unique_8gram_seen_in_previous_ratio": [
+          null,
+          0.0728,
+          0.019,
+          0.0029,
+          0.0458,
+          0.0519,
+          0.0249,
+          0.1205,
+          0.032,
+          0.2476
+        ]
+      },
+      "reasoning_chars": 5191,
+      "vm_min_available_gib": 67.15225219726562,
+      "vm_max_compressed_gib": 5.7930755615234375,
+      "swapout_delta": 0,
+      "samples": 81,
+      "monitor_errors": []
+    },
+    "L2-5000": {
+      "arm": "prompt-r14-L2-5000",
+      "requested_han": 5000,
+      "requested_chapters": 10,
+      "request_sha256": "13f5e3846feadb41c1f6310797ea01d0782e99c4bc2ff76d0ebb86d9b103da51",
+      "response_sha256": "0db015c0f24a45c2a3d46dc3e381d807f5416e69c0a407398879be3c063e2fc7",
+      "start_utc": "2026-12-27T04:33:01.345399+00:00",
+      "wall_s": 126.78925495874137,
+      "first_content_s": 11.698645791970193,
+      "done": true,
+      "finish_reason": "stop",
+      "error": null,
+      "usage": {
+        "prompt_tokens": 686,
+        "completion_tokens": 6857,
+        "total_tokens": 7543,
+        "input_tokens": 686,
+        "output_tokens": 6857,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1029
+        },
+        "time_to_first_token": 0.58,
+        "time_to_first_visible_token": 0.66,
+        "total_time": 126.78,
+        "prompt_eval_duration": 0.58,
+        "generation_duration": 126.21,
+        "prompt_tokens_per_second": 1190.71,
+        "generation_tokens_per_second": 54.33
+      },
+      "metrics": {
+        "han_chars": 5790,
+        "nonspace_chars": 8343,
+        "distinct_han": 531,
+        "han_type_token_ratio": 0.09170984455958549,
+        "mattr_500han": 0.42036363636363633,
+        "distinct_bigram_ratio": 0.5159785800656418,
+        "repeated_full_line_excess_ratio": 0,
+        "line_count_for_metric": 64,
+        "repeated_clause_excess_ratio": 0.015841584158415842,
+        "clause_count": 505,
+        "repeated_8gram_excess_ratio": 0.009510634618710012,
+        "chapter_count_detected": 9,
+        "chapter_han_counts": [
+          679,
+          718,
+          634,
+          462,
+          628,
+          451,
+          605,
+          467,
+          1038
+        ],
+        "cross_chapter_unique_8gram_seen_in_previous_ratio": [
+          null,
+          0,
+          0.0032,
+          0,
+          0,
+          0,
+          0.0151,
+          0.013,
+          0.0107
+        ]
+      },
+      "reasoning_chars": 3450,
+      "vm_min_available_gib": 69.87831115722656,
+      "vm_max_compressed_gib": 5.7924652099609375,
+      "swapout_delta": 0,
+      "samples": 63,
+      "monitor_errors": []
+    }
+  },
+  "review": {
+    "L1": {
+      "body_han": 6545,
+      "body_repeat_line": 0,
+      "body_repeat8gram": 0.051698,
+      "chapters": 10,
+      "quality": "PARTIAL",
+      "axes_0_to_4": [
+        3.5,
+        4,
+        3.5,
+        3,
+        3
+      ],
+      "notes": "主算量、成本、水力及16工作日正確；全體格柵8.64m²及每段15.75m³未列；施工養護/拆模/交通措施待補。用戶字數下限達標，超目標30.9%另列，8gram5.17% FAIL。"
+    },
+    "L2": {
+      "body_han": 5669,
+      "body_repeat_line": 0,
+      "body_repeat8gram": 0.009714,
+      "chapters": 10,
+      "quality": "FAIL",
+      "axes_0_to_5": [
+        3,
+        2,
+        3,
+        4,
+        3
+      ],
+      "notes": "末章標題『第第十章』使原parser漏；初始物件/link/實體、rollback/idempotency、H5計數正確；邏輯引用字節1000/1400未計且誤用別名數量；10000筆誤寫100000筆。合規結構不等內容正確。"
+    }
+  },
+  "scope": "single independent evaluator each, no human engineering certification or five-run stability; literal numeric source truth separated"
+}
