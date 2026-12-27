@@ -1,0 +1,4 @@
+A internal/ledger/sum.go 0 {"verdict":"REVIEW_REQUIRED","issues":[],"imports":["fmt","sort"],"functions":["validID","Sum"],"manual_review":"REQUIRED; AST check is not a sandbox or approval"}
+B internal/ledger/protocol.go 0 {"verdict":"REVIEW_REQUIRED","issues":[],"imports":["bytes","encoding/json","fmt","io","strconv"],"functions":["isValidID","validateInput","readIntValue","parseIntPair","parseSpansArray","parseTrackObject","parseTracksArray","Parse"],"manual_review":"REQUIRED; AST check is not a sandbox or approval"}
+B internal/ledger/analyze.go 0 {"verdict":"REVIEW_REQUIRED","issues":[],"imports":["sort"],"functions":["Analyze"],"manual_review":"REQUIRED; AST check is not a sandbox or approval"}
+C internal/ledger/analyze.go 0 {"verdict":"REVIEW_REQUIRED","issues":[],"imports":["sort"],"functions":["Analyze"],"manual_review":"REQUIRED; AST check is not a sandbox or approval"}

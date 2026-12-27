@@ -1,0 +1,25 @@
+package main
+// Reads one source file only from stdin; parses but never compiles or invokes it.
+import("encoding/json";"go/ast";"go/parser";"go/token";"io";"os";"strconv";"strings";"unicode/utf8")
+var allowed=map[string]bool{"bytes":true,"cmp":true,"encoding/json":true,"errors":true,"fmt":true,"io":true,"maps":true,"math":true,"regexp":true,"slices":true,"sort":true,"strconv":true,"strings":true,"unicode":true,"unicode/utf8":true}
+type report struct{Verdict string `json:"verdict"`; Issues []string `json:"issues"`; Imports []string `json:"imports"`; Functions []string `json:"functions"`; ManualReview string `json:"manual_review"`}
+func inspect(raw []byte)report{
+ r:=report{Verdict:"REVIEW_REQUIRED",Issues:[]string{},Imports:[]string{},Functions:[]string{},ManualReview:"REQUIRED; AST check is not a sandbox or approval"}
+ add:=func(s string){r.Issues=append(r.Issues,s);r.Verdict="REJECT"}
+ if len(raw)==0||len(raw)>65536||!utf8.Valid(raw){add("source bounds");return r}
+ f,e:=parser.ParseFile(token.NewFileSet(),"candidate.go",raw,parser.ParseComments|parser.AllErrors|parser.SkipObjectResolution)
+ if e!=nil{add("syntax");return r}
+ if f.Name.Name!="ledger"{add("package")}
+ for _,imp:=range f.Imports{p,e:=strconv.Unquote(imp.Path.Value);if e!=nil||!allowed[p]{add("import denied")};if imp.Name!=nil&&(imp.Name.Name=="_"||imp.Name.Name=="."){add("import alias denied")};r.Imports=append(r.Imports,p)}
+ for _,g:=range f.Comments{for _,c:=range g.List{s:=strings.TrimSpace(strings.TrimPrefix(strings.TrimPrefix(c.Text,"//"),"/*"));if strings.HasPrefix(s,"go:")||strings.HasPrefix(s,"line ")||strings.HasPrefix(s,"+build"){add("compiler directive")}}}
+ ast.Inspect(f,func(n ast.Node)bool{switch x:=n.(type){
+ case *ast.FuncDecl: r.Functions=append(r.Functions,x.Name.Name);if x.Name.Name=="init"||x.Body==nil||strings.HasPrefix(x.Name.Name,"Test"){add("forbidden function declaration")}
+ case *ast.GoStmt,*ast.SendStmt,*ast.SelectStmt,*ast.ChanType: add("concurrency denied")
+ case *ast.Ident: if x.Name=="unsafe"||x.Name=="reflect"||x.Name=="syscall"{add("forbidden identifier")}
+ };return true})
+ return r
+}
+func main(){
+ raw,e:=io.ReadAll(io.LimitReader(os.Stdin,65537));if e!=nil{os.Exit(2)}
+ r:=inspect(raw);if json.NewEncoder(os.Stdout).Encode(r)!=nil{os.Exit(2)};if r.Verdict=="REJECT"{os.Exit(2)}
+}

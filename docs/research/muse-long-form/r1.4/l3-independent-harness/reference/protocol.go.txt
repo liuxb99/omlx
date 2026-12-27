@@ -1,0 +1,53 @@
+package ledger
+import ("bytes";"encoding/json";"errors";"io")
+type Input struct {Tracks []Track `json:"tracks"`}
+type Track struct {ID string `json:"id"`; Window [2]int `json:"window"`; Spans [][2]int `json:"spans"`}
+type Result struct {Tracks []Stat `json:"tracks"`}
+type Stat struct {ID string `json:"id"`; Covered int `json:"covered"`;Overlap int `json:"overlap"`;Gap int `json:"gap"`;LongestGap int `json:"longest_gap"`}
+var invalid=errors.New("invalid")
+func keyID(s string)bool {if len(s)<1||len(s)>8||s[0]<'a'||s[0]>'z'{return false};for i:=1;i<len(s);i++ {c:=s[i];if !(c>='a'&&c<='z'||c>='0'&&c<='9'){return false}};return true}
+func Validate(in Input)error{
+ if len(in.Tracks)>8{return invalid}
+ seen:=map[string]bool{}
+ for _,t:=range in.Tracks{
+  if !keyID(t.ID)||seen[t.ID]||t.Window[0]<0||t.Window[0]>=t.Window[1]||t.Window[1]>128||len(t.Spans)>64{return invalid};seen[t.ID]=true
+  for _,sp:=range t.Spans{if sp[0]<t.Window[0]||sp[0]>=sp[1]||sp[1]>t.Window[1]{return invalid}}
+ }
+ return nil
+}
+func object(raw []byte,keys ...string)(map[string]json.RawMessage,error){
+ d:=json.NewDecoder(bytes.NewReader(raw));a,e:=d.Token();if e!=nil||a!=json.Delim('{'){return nil,invalid}
+ out:=map[string]json.RawMessage{}
+ for d.More(){kt,e:=d.Token();k,ok:=kt.(string);if e!=nil||!ok{return nil,invalid}
+  known:=false;for _,want:=range keys{if k==want{known=true}}
+  if !known||out[k]!=nil{return nil,invalid}
+  var v json.RawMessage;if d.Decode(&v)!=nil{return nil,invalid};out[k]=v
+ }
+ a,e=d.Token();if e!=nil||a!=json.Delim('}')||len(out)!=len(keys){return nil,invalid}
+ if _,e=d.Token();e!=io.EOF{return nil,invalid};return out,nil
+}
+func arr(raw []byte, max int)([]json.RawMessage,error){
+ var x []json.RawMessage
+ if json.Unmarshal(raw,&x)!=nil||x==nil||len(x)>max{return nil,invalid};return x,nil
+}
+func pair(raw []byte)([2]int,error){
+ var r [2]int
+ a,e:=arr(raw,2);if e!=nil||len(a)!=2{return r,invalid}
+ for i,b:=range a{if bytes.Equal(bytes.TrimSpace(b),[]byte("null"))||json.Unmarshal(b,&r[i])!=nil{return r,invalid}}
+ return r,nil
+}
+func Parse(raw []byte)(Input,error){
+ var zero Input
+ top,e:=object(raw,"tracks");if e!=nil{return zero,e}
+ aa,e:=arr(top["tracks"],8);if e!=nil{return zero,e}
+ out:=Input{Tracks:make([]Track,0,len(aa))}
+ for _,a:=range aa{
+  m,e:=object(a,"id","window","spans");if e!=nil{return zero,e}
+  var t Track;if json.Unmarshal(m["id"],&t.ID)!=nil{return zero,invalid}
+  t.Window,e=pair(m["window"]);if e!=nil{return zero,e}
+  b,e:=arr(m["spans"],64);if e!=nil{return zero,e}
+  t.Spans=make([][2]int,0,len(b));for _,p:=range b{s,e:=pair(p);if e!=nil{return zero,e};t.Spans=append(t.Spans,s)}
+  out.Tracks=append(out.Tracks,t)
+ }
+ if e:=Validate(out);e!=nil{return zero,e};return out,nil
+}

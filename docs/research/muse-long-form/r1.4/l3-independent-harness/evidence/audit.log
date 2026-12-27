@@ -1,0 +1,4 @@
+=== RUN   TestAuditScalar
+--- PASS: TestAuditScalar (0.00s)
+PASS
+ok  	example.invalid/intervalbench	0.001s

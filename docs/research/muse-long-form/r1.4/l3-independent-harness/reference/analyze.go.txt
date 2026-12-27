@@ -1,0 +1,14 @@
+package ledger
+import "sort"
+func Analyze(in Input)(Result,error){
+ if err:=Validate(in);err!=nil{return Result{},err}
+ out:=Result{Tracks:make([]Stat,0,len(in.Tracks))}
+ for _,t:=range in.Tracks{var diff [129]int
+  for _,sp:=range t.Spans{diff[sp[0]]++;diff[sp[1]]--}
+  s:=Stat{ID:t.ID};active,run:=0,0
+  for j:=t.Window[0];j<t.Window[1];j++{active+=diff[j];if active>0{s.Covered++;run=0;if active>1{s.Overlap++}}else{s.Gap++;run++;if run>s.LongestGap{s.LongestGap=run}}}
+  out.Tracks=append(out.Tracks,s)
+ }
+ sort.Slice(out.Tracks,func(i,j int)bool{return out.Tracks[i].ID<out.Tracks[j].ID})
+ return out,nil
+}

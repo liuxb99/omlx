@@ -1,0 +1,22 @@
+package ledger
+import("fmt";"math/rand";"reflect";"sort";"testing")
+func sumOracle(items []Item)[]Total{
+ ids:=[]string{};for _,v:=range items{found:=false;for _,id:=range ids{if id==v.ID{found=true}};if !found{ids=append(ids,v.ID)}};sort.Strings(ids)
+ out:=[]Total{};for _,id:=range ids{var n int64;for _,v:=range items{if v.ID==id{n+=v.Value}};out=append(out,Total{ID:id,Value:n})};return out
+}
+func TestSumExamples(t *testing.T){
+ for _,in:=range [][]Item{nil,{},{{"z",0},{"a",6},{"a",100},{"z",1000000}},{{"a1234567",1000000}}}{
+  got,e:=Sum(in);if e!=nil||!reflect.DeepEqual(got,sumOracle(in)){t.Fatalf("sum: %v %v",got,e)}
+ }
+ many:=make([]Item,256);for i:=range many{many[i]=Item{"a",1000000}};got,e:=Sum(many);if e!=nil||!reflect.DeepEqual(got,[]Total{{"a",256000000}}){t.Fatalf("max sum: %v %v",got,e)}
+}
+func TestSumSeed314159(t *testing.T){
+ rr:=rand.New(rand.NewSource(314159))
+ for c:=0;c<128;c++{n:=rr.Intn(257);in:=make([]Item,n);for i:=range in{in[i]=Item{fmt.Sprintf("x%d",rr.Intn(12)),int64(rr.Intn(1000001))}};got,e:=Sum(in);if e!=nil||!reflect.DeepEqual(got,sumOracle(in)){t.Fatalf("case %d mismatch: %v",c,e)}}
+}
+func TestSumReject(t *testing.T){
+ many:=make([]Item,257);for i:=range many{many[i]=Item{"a",0}}
+ for _,in:=range [][]Item{many,{{"a",0},{"",1}},{{"A",1}},{{"0a",1}},{{"a_b",1}},{{"a12345678",1}},{{"中",1}},{{"a",-1}},{{"a",1000001}},{{"z",1},{"a",-1}}}{
+  got,e:=Sum(in);if e==nil||len(got)!=0{t.Fatalf("invalid accepted or yielded partial")}
+ }
+}

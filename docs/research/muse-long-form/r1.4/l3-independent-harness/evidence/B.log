@@ -1,0 +1,335 @@
+?   	example.invalid/intervalbench	[no test files]
+=== RUN   TestIntervalExamples
+=== RUN   TestIntervalExamples/0
+=== RUN   TestIntervalExamples/1
+=== RUN   TestIntervalExamples/2
+=== RUN   TestIntervalExamples/3
+=== RUN   TestIntervalExamples/4
+=== RUN   TestIntervalExamples/5
+--- PASS: TestIntervalExamples (0.00s)
+    --- PASS: TestIntervalExamples/0 (0.00s)
+    --- PASS: TestIntervalExamples/1 (0.00s)
+    --- PASS: TestIntervalExamples/2 (0.00s)
+    --- PASS: TestIntervalExamples/3 (0.00s)
+    --- PASS: TestIntervalExamples/4 (0.00s)
+    --- PASS: TestIntervalExamples/5 (0.00s)
+=== RUN   TestIntervalSeed314159
+=== RUN   TestIntervalSeed314159/0
+=== RUN   TestIntervalSeed314159/1
+=== RUN   TestIntervalSeed314159/2
+=== RUN   TestIntervalSeed314159/3
+=== RUN   TestIntervalSeed314159/4
+=== RUN   TestIntervalSeed314159/5
+=== RUN   TestIntervalSeed314159/6
+=== RUN   TestIntervalSeed314159/7
+=== RUN   TestIntervalSeed314159/8
+=== RUN   TestIntervalSeed314159/9
+=== RUN   TestIntervalSeed314159/10
+=== RUN   TestIntervalSeed314159/11
+=== RUN   TestIntervalSeed314159/12
+=== RUN   TestIntervalSeed314159/13
+=== RUN   TestIntervalSeed314159/14
+=== RUN   TestIntervalSeed314159/15
+=== RUN   TestIntervalSeed314159/16
+=== RUN   TestIntervalSeed314159/17
+=== RUN   TestIntervalSeed314159/18
+=== RUN   TestIntervalSeed314159/19
+=== RUN   TestIntervalSeed314159/20
+=== RUN   TestIntervalSeed314159/21
+=== RUN   TestIntervalSeed314159/22
+=== RUN   TestIntervalSeed314159/23
+=== RUN   TestIntervalSeed314159/24
+=== RUN   TestIntervalSeed314159/25
+=== RUN   TestIntervalSeed314159/26
+=== RUN   TestIntervalSeed314159/27
+=== RUN   TestIntervalSeed314159/28
+=== RUN   TestIntervalSeed314159/29
+=== RUN   TestIntervalSeed314159/30
+=== RUN   TestIntervalSeed314159/31
+=== RUN   TestIntervalSeed314159/32
+=== RUN   TestIntervalSeed314159/33
+=== RUN   TestIntervalSeed314159/34
+=== RUN   TestIntervalSeed314159/35
+=== RUN   TestIntervalSeed314159/36
+=== RUN   TestIntervalSeed314159/37
+=== RUN   TestIntervalSeed314159/38
+=== RUN   TestIntervalSeed314159/39
+=== RUN   TestIntervalSeed314159/40
+=== RUN   TestIntervalSeed314159/41
+=== RUN   TestIntervalSeed314159/42
+=== RUN   TestIntervalSeed314159/43
+=== RUN   TestIntervalSeed314159/44
+=== RUN   TestIntervalSeed314159/45
+=== RUN   TestIntervalSeed314159/46
+=== RUN   TestIntervalSeed314159/47
+=== RUN   TestIntervalSeed314159/48
+=== RUN   TestIntervalSeed314159/49
+=== RUN   TestIntervalSeed314159/50
+=== RUN   TestIntervalSeed314159/51
+=== RUN   TestIntervalSeed314159/52
+=== RUN   TestIntervalSeed314159/53
+=== RUN   TestIntervalSeed314159/54
+=== RUN   TestIntervalSeed314159/55
+=== RUN   TestIntervalSeed314159/56
+=== RUN   TestIntervalSeed314159/57
+=== RUN   TestIntervalSeed314159/58
+=== RUN   TestIntervalSeed314159/59
+=== RUN   TestIntervalSeed314159/60
+=== RUN   TestIntervalSeed314159/61
+=== RUN   TestIntervalSeed314159/62
+=== RUN   TestIntervalSeed314159/63
+=== RUN   TestIntervalSeed314159/64
+=== RUN   TestIntervalSeed314159/65
+=== RUN   TestIntervalSeed314159/66
+=== RUN   TestIntervalSeed314159/67
+=== RUN   TestIntervalSeed314159/68
+=== RUN   TestIntervalSeed314159/69
+=== RUN   TestIntervalSeed314159/70
+=== RUN   TestIntervalSeed314159/71
+=== RUN   TestIntervalSeed314159/72
+=== RUN   TestIntervalSeed314159/73
+=== RUN   TestIntervalSeed314159/74
+=== RUN   TestIntervalSeed314159/75
+=== RUN   TestIntervalSeed314159/76
+=== RUN   TestIntervalSeed314159/77
+=== RUN   TestIntervalSeed314159/78
+=== RUN   TestIntervalSeed314159/79
+=== RUN   TestIntervalSeed314159/80
+=== RUN   TestIntervalSeed314159/81
+=== RUN   TestIntervalSeed314159/82
+=== RUN   TestIntervalSeed314159/83
+=== RUN   TestIntervalSeed314159/84
+=== RUN   TestIntervalSeed314159/85
+=== RUN   TestIntervalSeed314159/86
+=== RUN   TestIntervalSeed314159/87
+=== RUN   TestIntervalSeed314159/88
+=== RUN   TestIntervalSeed314159/89
+=== RUN   TestIntervalSeed314159/90
+=== RUN   TestIntervalSeed314159/91
+=== RUN   TestIntervalSeed314159/92
+=== RUN   TestIntervalSeed314159/93
+=== RUN   TestIntervalSeed314159/94
+=== RUN   TestIntervalSeed314159/95
+=== RUN   TestIntervalSeed314159/96
+=== RUN   TestIntervalSeed314159/97
+=== RUN   TestIntervalSeed314159/98
+=== RUN   TestIntervalSeed314159/99
+=== RUN   TestIntervalSeed314159/100
+=== RUN   TestIntervalSeed314159/101
+=== RUN   TestIntervalSeed314159/102
+=== RUN   TestIntervalSeed314159/103
+=== RUN   TestIntervalSeed314159/104
+=== RUN   TestIntervalSeed314159/105
+=== RUN   TestIntervalSeed314159/106
+=== RUN   TestIntervalSeed314159/107
+=== RUN   TestIntervalSeed314159/108
+=== RUN   TestIntervalSeed314159/109
+=== RUN   TestIntervalSeed314159/110
+=== RUN   TestIntervalSeed314159/111
+=== RUN   TestIntervalSeed314159/112
+=== RUN   TestIntervalSeed314159/113
+=== RUN   TestIntervalSeed314159/114
+=== RUN   TestIntervalSeed314159/115
+=== RUN   TestIntervalSeed314159/116
+=== RUN   TestIntervalSeed314159/117
+=== RUN   TestIntervalSeed314159/118
+=== RUN   TestIntervalSeed314159/119
+=== RUN   TestIntervalSeed314159/120
+=== RUN   TestIntervalSeed314159/121
+=== RUN   TestIntervalSeed314159/122
+=== RUN   TestIntervalSeed314159/123
+=== RUN   TestIntervalSeed314159/124
+=== RUN   TestIntervalSeed314159/125
+=== RUN   TestIntervalSeed314159/126
+=== RUN   TestIntervalSeed314159/127
+--- PASS: TestIntervalSeed314159 (0.02s)
+    --- PASS: TestIntervalSeed314159/0 (0.00s)
+    --- PASS: TestIntervalSeed314159/1 (0.00s)
+    --- PASS: TestIntervalSeed314159/2 (0.00s)
+    --- PASS: TestIntervalSeed314159/3 (0.00s)
+    --- PASS: TestIntervalSeed314159/4 (0.00s)
+    --- PASS: TestIntervalSeed314159/5 (0.00s)
+    --- PASS: TestIntervalSeed314159/6 (0.00s)
+    --- PASS: TestIntervalSeed314159/7 (0.00s)
+    --- PASS: TestIntervalSeed314159/8 (0.00s)
+    --- PASS: TestIntervalSeed314159/9 (0.00s)
+    --- PASS: TestIntervalSeed314159/10 (0.00s)
+    --- PASS: TestIntervalSeed314159/11 (0.00s)
+    --- PASS: TestIntervalSeed314159/12 (0.00s)
+    --- PASS: TestIntervalSeed314159/13 (0.00s)
+    --- PASS: TestIntervalSeed314159/14 (0.00s)
+    --- PASS: TestIntervalSeed314159/15 (0.00s)
+    --- PASS: TestIntervalSeed314159/16 (0.00s)
+    --- PASS: TestIntervalSeed314159/17 (0.00s)
+    --- PASS: TestIntervalSeed314159/18 (0.00s)
+    --- PASS: TestIntervalSeed314159/19 (0.00s)
+    --- PASS: TestIntervalSeed314159/20 (0.00s)
+    --- PASS: TestIntervalSeed314159/21 (0.00s)
+    --- PASS: TestIntervalSeed314159/22 (0.00s)
+    --- PASS: TestIntervalSeed314159/23 (0.00s)
+    --- PASS: TestIntervalSeed314159/24 (0.00s)
+    --- PASS: TestIntervalSeed314159/25 (0.00s)
+    --- PASS: TestIntervalSeed314159/26 (0.00s)
+    --- PASS: TestIntervalSeed314159/27 (0.00s)
+    --- PASS: TestIntervalSeed314159/28 (0.00s)
+    --- PASS: TestIntervalSeed314159/29 (0.00s)
+    --- PASS: TestIntervalSeed314159/30 (0.00s)
+    --- PASS: TestIntervalSeed314159/31 (0.00s)
+    --- PASS: TestIntervalSeed314159/32 (0.00s)
+    --- PASS: TestIntervalSeed314159/33 (0.00s)
+    --- PASS: TestIntervalSeed314159/34 (0.00s)
+    --- PASS: TestIntervalSeed314159/35 (0.00s)
+    --- PASS: TestIntervalSeed314159/36 (0.00s)
+    --- PASS: TestIntervalSeed314159/37 (0.00s)
+    --- PASS: TestIntervalSeed314159/38 (0.00s)
+    --- PASS: TestIntervalSeed314159/39 (0.00s)
+    --- PASS: TestIntervalSeed314159/40 (0.00s)
+    --- PASS: TestIntervalSeed314159/41 (0.00s)
+    --- PASS: TestIntervalSeed314159/42 (0.00s)
+    --- PASS: TestIntervalSeed314159/43 (0.00s)
+    --- PASS: TestIntervalSeed314159/44 (0.00s)
+    --- PASS: TestIntervalSeed314159/45 (0.00s)
+    --- PASS: TestIntervalSeed314159/46 (0.00s)
+    --- PASS: TestIntervalSeed314159/47 (0.00s)
+    --- PASS: TestIntervalSeed314159/48 (0.00s)
+    --- PASS: TestIntervalSeed314159/49 (0.00s)
+    --- PASS: TestIntervalSeed314159/50 (0.00s)
+    --- PASS: TestIntervalSeed314159/51 (0.00s)
+    --- PASS: TestIntervalSeed314159/52 (0.00s)
+    --- PASS: TestIntervalSeed314159/53 (0.00s)
+    --- PASS: TestIntervalSeed314159/54 (0.00s)
+    --- PASS: TestIntervalSeed314159/55 (0.00s)
+    --- PASS: TestIntervalSeed314159/56 (0.00s)
+    --- PASS: TestIntervalSeed314159/57 (0.00s)
+    --- PASS: TestIntervalSeed314159/58 (0.00s)
+    --- PASS: TestIntervalSeed314159/59 (0.00s)
+    --- PASS: TestIntervalSeed314159/60 (0.00s)
+    --- PASS: TestIntervalSeed314159/61 (0.00s)
+    --- PASS: TestIntervalSeed314159/62 (0.00s)
+    --- PASS: TestIntervalSeed314159/63 (0.00s)
+    --- PASS: TestIntervalSeed314159/64 (0.00s)
+    --- PASS: TestIntervalSeed314159/65 (0.00s)
+    --- PASS: TestIntervalSeed314159/66 (0.00s)
+    --- PASS: TestIntervalSeed314159/67 (0.00s)
+    --- PASS: TestIntervalSeed314159/68 (0.00s)
+    --- PASS: TestIntervalSeed314159/69 (0.00s)
+    --- PASS: TestIntervalSeed314159/70 (0.00s)
+    --- PASS: TestIntervalSeed314159/71 (0.00s)
+    --- PASS: TestIntervalSeed314159/72 (0.00s)
+    --- PASS: TestIntervalSeed314159/73 (0.00s)
+    --- PASS: TestIntervalSeed314159/74 (0.00s)
+    --- PASS: TestIntervalSeed314159/75 (0.00s)
+    --- PASS: TestIntervalSeed314159/76 (0.00s)
+    --- PASS: TestIntervalSeed314159/77 (0.00s)
+    --- PASS: TestIntervalSeed314159/78 (0.00s)
+    --- PASS: TestIntervalSeed314159/79 (0.00s)
+    --- PASS: TestIntervalSeed314159/80 (0.00s)
+    --- PASS: TestIntervalSeed314159/81 (0.00s)
+    --- PASS: TestIntervalSeed314159/82 (0.00s)
+    --- PASS: TestIntervalSeed314159/83 (0.00s)
+    --- PASS: TestIntervalSeed314159/84 (0.00s)
+    --- PASS: TestIntervalSeed314159/85 (0.00s)
+    --- PASS: TestIntervalSeed314159/86 (0.00s)
+    --- PASS: TestIntervalSeed314159/87 (0.00s)
+    --- PASS: TestIntervalSeed314159/88 (0.00s)
+    --- PASS: TestIntervalSeed314159/89 (0.00s)
+    --- PASS: TestIntervalSeed314159/90 (0.00s)
+    --- PASS: TestIntervalSeed314159/91 (0.00s)
+    --- PASS: TestIntervalSeed314159/92 (0.00s)
+    --- PASS: TestIntervalSeed314159/93 (0.00s)
+    --- PASS: TestIntervalSeed314159/94 (0.00s)
+    --- PASS: TestIntervalSeed314159/95 (0.00s)
+    --- PASS: TestIntervalSeed314159/96 (0.00s)
+    --- PASS: TestIntervalSeed314159/97 (0.00s)
+    --- PASS: TestIntervalSeed314159/98 (0.00s)
+    --- PASS: TestIntervalSeed314159/99 (0.00s)
+    --- PASS: TestIntervalSeed314159/100 (0.00s)
+    --- PASS: TestIntervalSeed314159/101 (0.00s)
+    --- PASS: TestIntervalSeed314159/102 (0.00s)
+    --- PASS: TestIntervalSeed314159/103 (0.00s)
+    --- PASS: TestIntervalSeed314159/104 (0.00s)
+    --- PASS: TestIntervalSeed314159/105 (0.00s)
+    --- PASS: TestIntervalSeed314159/106 (0.00s)
+    --- PASS: TestIntervalSeed314159/107 (0.00s)
+    --- PASS: TestIntervalSeed314159/108 (0.00s)
+    --- PASS: TestIntervalSeed314159/109 (0.00s)
+    --- PASS: TestIntervalSeed314159/110 (0.00s)
+    --- PASS: TestIntervalSeed314159/111 (0.00s)
+    --- PASS: TestIntervalSeed314159/112 (0.00s)
+    --- PASS: TestIntervalSeed314159/113 (0.00s)
+    --- PASS: TestIntervalSeed314159/114 (0.00s)
+    --- PASS: TestIntervalSeed314159/115 (0.00s)
+    --- PASS: TestIntervalSeed314159/116 (0.00s)
+    --- PASS: TestIntervalSeed314159/117 (0.00s)
+    --- PASS: TestIntervalSeed314159/118 (0.00s)
+    --- PASS: TestIntervalSeed314159/119 (0.00s)
+    --- PASS: TestIntervalSeed314159/120 (0.00s)
+    --- PASS: TestIntervalSeed314159/121 (0.00s)
+    --- PASS: TestIntervalSeed314159/122 (0.00s)
+    --- PASS: TestIntervalSeed314159/123 (0.00s)
+    --- PASS: TestIntervalSeed314159/124 (0.00s)
+    --- PASS: TestIntervalSeed314159/125 (0.00s)
+    --- PASS: TestIntervalSeed314159/126 (0.00s)
+    --- PASS: TestIntervalSeed314159/127 (0.00s)
+=== RUN   TestParseReject
+=== RUN   TestParseReject/0
+=== RUN   TestParseReject/1
+=== RUN   TestParseReject/2
+=== RUN   TestParseReject/3
+=== RUN   TestParseReject/4
+=== RUN   TestParseReject/5
+=== RUN   TestParseReject/6
+=== RUN   TestParseReject/7
+=== RUN   TestParseReject/8
+=== RUN   TestParseReject/9
+=== RUN   TestParseReject/10
+=== RUN   TestParseReject/11
+=== RUN   TestParseReject/12
+=== RUN   TestParseReject/13
+=== RUN   TestParseReject/14
+=== RUN   TestParseReject/15
+=== RUN   TestParseReject/16
+=== RUN   TestParseReject/17
+=== RUN   TestParseReject/18
+=== RUN   TestParseReject/19
+=== RUN   TestParseReject/20
+=== RUN   TestParseReject/21
+=== RUN   TestParseReject/22
+=== RUN   TestParseReject/23
+=== RUN   TestParseReject/24
+=== RUN   TestParseReject/25
+=== RUN   TestParseReject/26
+=== RUN   TestParseReject/27
+--- PASS: TestParseReject (0.00s)
+    --- PASS: TestParseReject/0 (0.00s)
+    --- PASS: TestParseReject/1 (0.00s)
+    --- PASS: TestParseReject/2 (0.00s)
+    --- PASS: TestParseReject/3 (0.00s)
+    --- PASS: TestParseReject/4 (0.00s)
+    --- PASS: TestParseReject/5 (0.00s)
+    --- PASS: TestParseReject/6 (0.00s)
+    --- PASS: TestParseReject/7 (0.00s)
+    --- PASS: TestParseReject/8 (0.00s)
+    --- PASS: TestParseReject/9 (0.00s)
+    --- PASS: TestParseReject/10 (0.00s)
+    --- PASS: TestParseReject/11 (0.00s)
+    --- PASS: TestParseReject/12 (0.00s)
+    --- PASS: TestParseReject/13 (0.00s)
+    --- PASS: TestParseReject/14 (0.00s)
+    --- PASS: TestParseReject/15 (0.00s)
+    --- PASS: TestParseReject/16 (0.00s)
+    --- PASS: TestParseReject/17 (0.00s)
+    --- PASS: TestParseReject/18 (0.00s)
+    --- PASS: TestParseReject/19 (0.00s)
+    --- PASS: TestParseReject/20 (0.00s)
+    --- PASS: TestParseReject/21 (0.00s)
+    --- PASS: TestParseReject/22 (0.00s)
+    --- PASS: TestParseReject/23 (0.00s)
+    --- PASS: TestParseReject/24 (0.00s)
+    --- PASS: TestParseReject/25 (0.00s)
+    --- PASS: TestParseReject/26 (0.00s)
+    --- PASS: TestParseReject/27 (0.00s)
+=== RUN   TestAnalyzeReject
+--- PASS: TestAnalyzeReject (0.00s)
+PASS
+ok  	example.invalid/intervalbench/internal/ledger	0.024s

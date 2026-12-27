@@ -1,0 +1,23 @@
+=== RUN   TestIntervalExamples
+=== RUN   TestIntervalExamples/0
+    interval_test.go:33: analyze got={Tracks:[{ID:a Covered:8 Overlap:3 Gap:2 LongestGap:1}]} want={Tracks:[{ID:a Covered:7 Overlap:1 Gap:3 LongestGap:2}]} err=<nil>
+=== RUN   TestIntervalExamples/1
+=== RUN   TestIntervalExamples/2
+    interval_test.go:33: analyze got={Tracks:[{ID:a Covered:4 Overlap:1 Gap:0 LongestGap:0}]} want={Tracks:[{ID:a Covered:4 Overlap:0 Gap:0 LongestGap:0}]} err=<nil>
+=== RUN   TestIntervalExamples/3
+    interval_test.go:33: analyze got={Tracks:[{ID:a Covered:4 Overlap:8 Gap:0 LongestGap:0}]} want={Tracks:[{ID:a Covered:4 Overlap:4 Gap:0 LongestGap:0}]} err=<nil>
+=== RUN   TestIntervalExamples/4
+    interval_test.go:33: analyze got={Tracks:[{ID:a Covered:8 Overlap:3 Gap:0 LongestGap:0}]} want={Tracks:[{ID:a Covered:8 Overlap:2 Gap:0 LongestGap:0}]} err=<nil>
+=== RUN   TestIntervalExamples/5
+=== NAME  TestIntervalExamples
+    interval_test.go:34: analyze got={Tracks:[{ID:z Covered:1 Overlap:0 Gap:127 LongestGap:127} {ID:a Covered:8 Overlap:3 Gap:2 LongestGap:1}]} want={Tracks:[{ID:a Covered:7 Overlap:1 Gap:3 LongestGap:2} {ID:z Covered:1 Overlap:0 Gap:127 LongestGap:127}]} err=<nil>
+--- FAIL: TestIntervalExamples (0.00s)
+    --- FAIL: TestIntervalExamples/0 (0.00s)
+    --- PASS: TestIntervalExamples/1 (0.00s)
+    --- FAIL: TestIntervalExamples/2 (0.00s)
+    --- FAIL: TestIntervalExamples/3 (0.00s)
+    --- FAIL: TestIntervalExamples/4 (0.00s)
+    --- PASS: TestIntervalExamples/5 (0.00s)
+FAIL
+FAIL	example.invalid/intervalbench/internal/ledger	0.002s
+FAIL

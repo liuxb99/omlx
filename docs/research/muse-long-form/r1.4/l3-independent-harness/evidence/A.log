@@ -1,0 +1,8 @@
+=== RUN   TestSumExamples
+--- PASS: TestSumExamples (0.00s)
+=== RUN   TestSumSeed314159
+--- PASS: TestSumSeed314159 (0.00s)
+=== RUN   TestSumReject
+--- PASS: TestSumReject (0.00s)
+PASS
+ok  	example.invalid/intervalbench/internal/ledger	0.004s

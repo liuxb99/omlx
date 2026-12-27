@@ -1,0 +1,4 @@
+package main
+import("encoding/json";"io";"os";"example.invalid/intervalbench/internal/ledger")
+func fail(){_,_=os.Stdout.Write([]byte("{\"error\":\"invalid_input\"}\n"));os.Exit(2)}
+func main(){raw,e:=io.ReadAll(io.LimitReader(os.Stdin,65537));if e!=nil||len(raw)>65536{fail()};in,e:=ledger.Parse(raw);if e!=nil{fail()};out,e:=ledger.Analyze(in);if e!=nil{fail()};if json.NewEncoder(os.Stdout).Encode(out)!=nil{os.Exit(3)}}

@@ -1,0 +1,17 @@
+package ledger
+import "sort"
+func Analyze(in Input) (Result,error) {
+ if err:=Validate(in);err!=nil{return Result{},err}
+ out:=Result{Tracks:make([]Stat,0,len(in.Tracks))}
+ for _, t:=range in.Tracks {
+  var ticks [129]int
+  for _,sp:=range t.Spans {for j:=sp[0];j<=sp[1];j++{ticks[j]++}}
+  s:=Stat{ID:t.ID}; run:=0
+  for j:=t.Window[0];j<t.Window[1];j++{
+   if ticks[j]>0 {s.Covered++; run=0; if ticks[j]>1{s.Overlap+=ticks[j]-1}} else {s.Gap++;run++;if run>s.LongestGap{s.LongestGap=run}}
+  }
+  out.Tracks=append(out.Tracks,s)
+ }
+ _=sort.Strings
+ return out,nil
+}

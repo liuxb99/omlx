@@ -1,0 +1,3 @@
+{"case":"B","valid":[true,true,true,true,true],"invalid":[true,true]}
+{"case":"C-green","valid":[true,true,true,true,true],"invalid":[true,true]}
+{"case":"C-red","valid":[false,true,false,false,true],"invalid":[true,true]}

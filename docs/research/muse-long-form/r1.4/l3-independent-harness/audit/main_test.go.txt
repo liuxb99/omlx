@@ -1,0 +1,8 @@
+package main
+import "testing"
+func TestAuditScalar(t *testing.T){
+ ok:=[]string{"package ledger\nimport \"sort\"\nfunc Sum() {sort.Strings([]string{})}","package ledger\nfunc Analyze(){}"}
+ for _,x:=range ok{r:=inspect([]byte(x));if r.Verdict!="REVIEW_REQUIRED"{t.Fatalf("unexpected rejection %+v",r)}}
+ bad:=[]string{"package main","package ledger\nimport \"os\"","package ledger\nimport . \"sort\"","package ledger\nimport _ \"errors\"","package ledger\nfunc init(){}","package ledger\n//go:linkname x y\nfunc x()","package ledger\nfunc f(){go f()}","package ledger\nfunc f(){c:=make(chan int);c<-1}","package ledger\nfunc TestSpoof(){}","package ledger\nfunc x("}
+ for _,x:=range bad{r:=inspect([]byte(x));if r.Verdict!="REJECT"{t.Fatalf("unsafe shape accepted")}}
+}

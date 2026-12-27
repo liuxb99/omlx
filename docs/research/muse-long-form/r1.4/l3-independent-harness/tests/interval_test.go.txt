@@ -1,0 +1,77 @@
+package ledger
+import("encoding/json";"fmt";"math/rand";"reflect";"strings";"testing")
+func brute(in Input)Result{
+ out:=Result{Tracks:[]Stat{}}
+ // Independent from candidate: for each tick, count span hits directly.
+ for _,tr:=range in.Tracks{
+  s:=Stat{ID:tr.ID};run:=0
+  for tick:=tr.Window[0];tick<tr.Window[1];tick++{
+   n:=0;for _,sp:=range tr.Spans{if sp[0]<=tick&&tick<sp[1]{n++}}
+   if n==0{s.Gap++;run++;if run>s.LongestGap{s.LongestGap=run}}else{s.Covered++;run=0;if n>=2{s.Overlap++}}
+  }
+  out.Tracks=append(out.Tracks,s)
+ }
+ // Deliberate simple insertion-sort instead of candidate sort.Slice.
+ for i:=1;i<len(out.Tracks);i++{for j:=i;j>0&&out.Tracks[j].ID<out.Tracks[j-1].ID;j--{out.Tracks[j],out.Tracks[j-1]=out.Tracks[j-1],out.Tracks[j]}}
+ return out
+}
+func check(t *testing.T,in Input,want Result){
+ t.Helper();got,e:=Analyze(in);if e!=nil||!reflect.DeepEqual(got,want){t.Fatalf("analyze got=%+v want=%+v err=%v",got,want,e)}
+ raw,e:=json.Marshal(in);if e!=nil{t.Fatal(e)}
+ parsed,e:=Parse(raw);if e!=nil||!reflect.DeepEqual(parsed,in){t.Fatalf("parse: %+v %v",parsed,e)}
+ got,e=Analyze(parsed);if e!=nil||!reflect.DeepEqual(got,want){t.Fatalf("parsed analyze mismatch: %+v %v",got,e)}
+}
+func TestIntervalExamples(t *testing.T){
+ examples:=[]struct{tr Track; s Stat}{
+  {Track{"a",[2]int{0,10},[][2]int{{1,4},{3,6},{6,8}}},Stat{"a",7,1,3,2}},
+  {Track{"a",[2]int{5,9},[][2]int{}},Stat{"a",0,0,4,4}},
+  {Track{"a",[2]int{0,4},[][2]int{{0,2},{2,4}}},Stat{"a",4,0,0,0}},
+  {Track{"a",[2]int{0,4},[][2]int{{0,4},{0,4},{0,4}}},Stat{"a",4,4,0,0}},
+  {Track{"a",[2]int{0,8},[][2]int{{0,8},{2,4}}},Stat{"a",8,2,0,0}},
+  {Track{"z",[2]int{0,128},[][2]int{{127,128}}},Stat{"z",1,0,127,127}},
+ }
+ for i,x:=range examples{t.Run(fmt.Sprint(i),func(t *testing.T){check(t,Input{[]Track{x.tr}},Result{[]Stat{x.s}})})}
+ check(t,Input{[]Track{examples[5].tr,examples[0].tr}},Result{[]Stat{examples[0].s,examples[5].s}})
+ check(t,Input{[]Track{}},Result{[]Stat{}})
+ many:=Track{"a",[2]int{0,128},make([][2]int,64)};for i:=range many.Spans{many.Spans[i]=[2]int{0,128}};check(t,Input{[]Track{many}},Result{[]Stat{{"a",128,128,0,0}}})
+}
+func TestIntervalSeed314159(t *testing.T){
+ rr:=rand.New(rand.NewSource(314159))
+ for c:=0;c<128;c++{
+  in:=Input{Tracks:[]Track{}}
+  n:=rr.Intn(9)
+  for i:=0;i<n;i++{l:=rr.Intn(128);r:=l+1+rr.Intn(128-l);tr:=Track{fmt.Sprintf("a%d",i),[2]int{l,r},make([][2]int,rr.Intn(65))}
+   for j:=range tr.Spans{b:=l+rr.Intn(r-l);e:=b+1+rr.Intn(r-b);tr.Spans[j]=[2]int{b,e}};rr.Shuffle(len(tr.Spans),func(i,j int){tr.Spans[i],tr.Spans[j]=tr.Spans[j],tr.Spans[i]});in.Tracks=append(in.Tracks,tr)
+  }
+  rr.Shuffle(len(in.Tracks),func(i,j int){in.Tracks[i],in.Tracks[j]=in.Tracks[j],in.Tracks[i]})
+  t.Run(fmt.Sprint(c),func(t *testing.T){check(t,in,brute(in))})
+ }
+}
+func TestParseReject(t *testing.T){
+ track:="{\"id\":\"a\",\"window\":[0,4],\"spans\":[]}"
+ bad:=[]string{
+  "", "null","[]","{}","{\"tracks\":null}","{\"tracks\":[],\"tracks\":[]}","{\"tracks\":[],\"other\":1}","{\"tracks\":[]} {}","{\"tracks\":[]}x","{\"Tracks\":[]}",
+  "{\"tracks\":[null]}","{\"tracks\":[{}]}","{\"tracks\":[{\"id\":\"a\",\"window\":[0,4]}]}",
+  "{\"tracks\":[{\"id\":\"a\",\"id\":\"b\",\"window\":[0,4],\"spans\":[]}]}",
+  "{\"tracks\":[{\"id\":\"a\",\"window\":[0,4],\"spans\":[],\"x\":0}]}",
+  "{\"tracks\":[{\"id\":null,\"window\":[0,4],\"spans\":[]}]}",
+  "{\"tracks\":[{\"id\":\"A\",\"window\":[0,4],\"spans\":[]}]}",
+  "{\"tracks\":[{\"id\":\"a\",\"window\":[null,4],\"spans\":[]}]}",
+  "{\"tracks\":[{\"id\":\"a\",\"window\":[0,4,5],\"spans\":[]}]}",
+  "{\"tracks\":[{\"id\":\"a\",\"window\":[4,4],\"spans\":[]}]}",
+  "{\"tracks\":[{\"id\":\"a\",\"window\":[0,129],\"spans\":[]}]}",
+  "{\"tracks\":[{\"id\":\"a\",\"window\":[0,4],\"spans\":null}]}",
+  "{\"tracks\":[{\"id\":\"a\",\"window\":[0,4],\"spans\":[[4,5]]}]}",
+  "{\"tracks\":[{\"id\":\"a\",\"window\":[0,4],\"spans\":[[1,1]]}]}",
+  "{\"tracks\":[{\"id\":\"a\",\"window\":[0,4],\"spans\":[[1,2,3]]}]}",
+  "{\"tracks\":["+track+","+track+"]}",
+  "{\"tracks\":["+strings.Repeat(track+",",8)+track+"]}",
+  "{\"tracks\":[{\"id\":\"a\",\"window\":[0,4],\"spans\":["+strings.Repeat("[1,2],",64)+"[1,2]]}]}",
+ }
+ for i,s:=range bad{t.Run(fmt.Sprint(i),func(t *testing.T){if _,e:=Parse([]byte(s));e==nil{t.Fatalf("invalid JSON accepted: %s",s)}})}
+}
+func TestAnalyzeReject(t *testing.T){
+ ok:=Track{"a",[2]int{0,4},[][2]int{}}
+ invalid:=[]Input{{[]Track{ok,ok}},{[]Track{{"a",[2]int{0,129},[][2]int{}}}},{[]Track{{"a",[2]int{0,4},[][2]int{{-1,1}}}}},{[]Track{{"a",[2]int{0,4},make([][2]int,65)}}},{[]Track{{"A",[2]int{0,4},[][2]int{}}}}}
+ for _,in:=range invalid{got,e:=Analyze(in);if e==nil||len(got.Tracks)!=0{t.Fatal("invalid direct input accepted or partial result")}}
+}

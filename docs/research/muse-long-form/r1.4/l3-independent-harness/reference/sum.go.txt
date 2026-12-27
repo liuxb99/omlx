@@ -1,0 +1,12 @@
+package ledger
+import ("errors";"sort")
+type Item struct{ID string; Value int64}
+type Total struct{ID string; Value int64}
+func validID(s string)bool{if len(s)<1||len(s)>8||s[0]<'a'||s[0]>'z'{return false};for i:=1;i<len(s);i++{c:=s[i];if !(c>='a'&&c<='z'||c>='0'&&c<='9'){return false}};return true}
+func Sum(in []Item)([]Total,error){
+ if len(in)>256{return nil,errors.New("invalid")}
+ m:=map[string]int64{}
+ for _,v:=range in{if !validID(v.ID)||v.Value<0||v.Value>1000000{return nil,errors.New("invalid")};m[v.ID]+=v.Value}
+ ids:=make([]string,0,len(m));for id:=range m{ids=append(ids,id)};sort.Strings(ids)
+ r:=make([]Total,0,len(ids));for _,id:=range ids{r=append(r,Total{id,m[id]})};return r,nil
+}
