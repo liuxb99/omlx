@@ -1,0 +1,20 @@
+{
+  "schema": "omlx-research-recipe/v0",
+  "runtime": "official-omlx-0.8.9",
+  "model": "Muse-Glimmer-1.5-30B-Unbound-MLX-4bit",
+  "draft": "Muse-Glimmer-1.5-30B-INT4-assistant-MLX",
+  "max_concurrent_requests": 4,
+  "max_context_window": 262144,
+  "max_tokens": 32768,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 64,
+  "repetition_penalty": 1.0,
+  "thinking_budget_enabled": false,
+  "dflash_enabled": true,
+  "dflash_verify_mode": "adaptive",
+  "a8_prefill_enabled": true,
+  "a8_prefill_min_tokens": 128,
+  "kv_precision_note": "native cache; full context runtime dtype not yet independently verified",
+  "deployment_note": "Illustrative metadata only; not a drop-in configuration. No endpoint, credentials, private path or account information."
+}
